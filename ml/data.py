@@ -39,14 +39,25 @@ def train_test_split(rows, test_ratio=0.2, seed=42):
     return [rows[i] for i in idx[:cut]], [rows[i] for i in idx[cut:]]
 
 
-def build_text_matrix(texts):
-    """词袋 + 二元特征, 返回 X, y, vocab。"""
+def _char_features(text, use_bigram=True):
+    """字符 unigram + bigram 特征。"""
+    feats = list(text)
+    if use_bigram and len(text) > 1:
+        feats += [text[i:i + 2] for i in range(len(text) - 1)]
+    return feats
+
+
+def build_text_matrix(texts, use_bigram=True):
+    """词袋(字符 unigram) + 二元特征(bigram), 返回 X, y, vocab, labels。
+
+    use_bigram=False 时退化为仅 unigram, 用于复现基线(baseline)对比。
+    """
     vocab = {w: i for i, w in enumerate(
-        sorted({c for t in texts for c in t["text"]}))}
+        sorted({w for t in texts for w in _char_features(t["text"], use_bigram)}))}
     X = np.zeros((len(texts), len(vocab)), dtype=np.float32)
     for i, t in enumerate(texts):
-        for c in t["text"]:
-            X[i, vocab[c]] += 1.0
+        for w in _char_features(t["text"], use_bigram):
+            X[i, vocab[w]] += 1.0
     labels = sorted({t["label"] for t in texts})
     y = np.array([labels.index(t["label"]) for t in texts])
     return X, y, vocab, labels
