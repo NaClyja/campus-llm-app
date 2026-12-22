@@ -1,0 +1,142 @@
+{
+  "dataset_counts": {
+    "users": 320,
+    "items": 60,
+    "social": 971,
+    "interactions": 5290,
+    "texts": 900,
+    "context": 5290
+  },
+  "D1_interactions": {
+    "n_users": 320,
+    "n_items": 60,
+    "n_interactions": 5290,
+    "users_per_inter_min": 1,
+    "users_zero_inter": 1,
+    "density": 0.2755,
+    "noise_count": 264,
+    "noise_rate_pct": 4.99,
+    "action_dist": {
+      "click": 3987,
+      "collect": 1303
+    },
+    "device_dist": {
+      "ios": 1799,
+      "android": 1445,
+      "web": 2046
+    },
+    "user_inter_min": 1,
+    "user_inter_max": 60,
+    "user_inter_median": 11.0,
+    "item_inter_min": 61,
+    "item_inter_max": 121
+  },
+  "D2_texts": {
+    "n_texts": 900,
+    "label_dist": {
+      "privacy": 140,
+      "abuse": 170,
+      "ad": 190,
+      "normal": 400
+    },
+    "source_dist": {
+      "groupA": 824,
+      "groupB": 76
+    },
+    "by_source": {
+      "groupA": {
+        "count": 824,
+        "pct": 91.56,
+        "cue_consistent_rate_pct": 100.0
+      },
+      "groupB": {
+        "count": 76,
+        "pct": 8.44,
+        "cue_consistent_rate_pct": 0.0
+      }
+    },
+    "cue_rule_agreement_pct": 91.56,
+    "cohen_kappa_rule_vs_label": 0.8798,
+    "label_stats": [
+      {
+        "label": "abuse",
+        "count": 170,
+        "pct": 18.89,
+        "cue_consistent": 153,
+        "cue_consistent_rate_pct": 90.0
+      },
+      {
+        "label": "ad",
+        "count": 190,
+        "pct": 21.11,
+        "cue_consistent": 173,
+        "cue_consistent_rate_pct": 91.05
+      },
+      {
+        "label": "normal",
+        "count": 400,
+        "pct": 44.44,
+        "cue_consistent": 369,
+        "cue_consistent_rate_pct": 92.25
+      },
+      {
+        "label": "privacy",
+        "count": 140,
+        "pct": 15.56,
+        "cue_consistent": 129,
+        "cue_consistent_rate_pct": 92.14
+      }
+    ],
+    "noise_group_share_pct": 8.44
+  },
+  "D3_social": {
+    "n_edges": 971,
+    "n_isolated_users": 0,
+    "avg_degree": 6.07,
+    "max_degree": 15,
+    "weight_min": 0.3,
+    "weight_max": 0.999
+  },
+  "D4_context": {
+    "n_rows": 5290,
+    "hour_bins": {
+      "00-05": 1317,
+      "06-11": 1290,
+      "12-17": 1350,
+      "18-23": 1333
+    },
+    "evening_or_col": "is_evening",
+    "evening_rate_pct": 25.2,
+    "device_dist": {
+      "ios": 1799,
+      "android": 1445,
+      "web": 2046
+    }
+  },
+  "recommend_split_seed42": {
+    "train_interactions": 4320,
+    "test_interactions": 970,
+    "cold_users": 20,
+    "ratio": 0.2,
+    "seed": 42
+  },
+  "dept_dist": {
+    "计算机学院": 96,
+    "外国语学院": 67,
+    "经管学院": 74,
+    "艺术学院": 83
+  },
+  "group_dist": {
+    "0": 80,
+    "1": 80,
+    "2": 80,
+    "3": 80
+  },
+  "category_dist_items": {
+    "课程资料": 12,
+    "社团活动": 12,
+    "二手交易": 12,
+    "失物招领": 12,
+    "讲座信息": 12
+  }
+}

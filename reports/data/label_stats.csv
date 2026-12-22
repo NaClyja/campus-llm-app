@@ -1,0 +1,5 @@
+label,count,pct,cue_consistent,cue_consistent_rate_pct
+abuse,170,18.89,153,90.0
+ad,190,21.11,173,91.05
+normal,400,44.44,369,92.25
+privacy,140,15.56,129,92.14
