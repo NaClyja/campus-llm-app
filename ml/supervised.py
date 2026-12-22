@@ -27,18 +27,27 @@ class LogisticRegression:
     def __init__(self, lr=0.5, epochs=400, l2=0.01):
         self.lr, self.epochs, self.l2 = lr, epochs, l2
 
-    def fit(self, X, y):
+    def fit(self, X, y, X_val=None, y_val=None):
         self.n_cls_ = int(y.max()) + 1
         n, d = X.shape
         self.w_ = np.zeros((d, self.n_cls_))
         self.b_ = np.zeros(self.n_cls_)
         Y = _onehot(y, self.n_cls_)
-        for _ in range(self.epochs):
+        self.history_ = []
+        for ep in range(self.epochs):
             P = _softmax(X @ self.w_ + self.b_)
             err = P - Y
-            # 权重衰减项保证参数不会无限增长
+            data_loss = float(-np.log(P[np.arange(n), y] + 1e-12).mean())
+            rec = {"epoch": ep + 1, "train_loss": round(data_loss, 5),
+                   "train_acc": round(float((P.argmax(axis=1) == y).mean()), 5)}
+            if X_val is not None and y_val is not None:
+                Pv = _softmax(X_val @ self.w_ + self.b_)
+                rec["val_loss"] = round(float(-np.log(Pv[np.arange(len(y_val)), y_val] + 1e-12).mean()), 5)
+                rec["val_acc"] = round(float((Pv.argmax(axis=1) == y_val).mean()), 5)
+            self.history_.append(rec)
+            # 全批量梯度: 权重与偏置均对样本求和, 保持同一尺度(原实现偏置用均值, 学习慢 n 倍)
             self.w_ -= self.lr * (X.T @ err + self.l2 * self.w_)
-            self.b_ -= self.lr * err.mean(axis=0)
+            self.b_ -= self.lr * err.sum(axis=0)
         return self
 
     def predict(self, X):
