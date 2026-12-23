@@ -1,0 +1,48 @@
+{
+  "ks": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    42,
+    2026
+  ],
+  "best_by_mean_silhouette": {
+    "k": 2,
+    "sil_mean": 0.1434,
+    "sil_std": 0.0001,
+    "inertia_mean": 205.13,
+    "inertia_std": 0.0,
+    "ari_mean": 0.995,
+    "ari_min": 0.9751,
+    "sec_mean": 0.035
+  },
+  "one_se": 0.0,
+  "threshold": 0.1434,
+  "candidates_within_1se": [
+    2
+  ],
+  "chosen_k": 2,
+  "chosen": {
+    "k": 2,
+    "sil_mean": 0.1434,
+    "sil_std": 0.0001,
+    "inertia_mean": 205.13,
+    "inertia_std": 0.0,
+    "ari_mean": 0.995,
+    "ari_min": 0.9751,
+    "sec_mean": 0.035
+  },
+  "note": "若多个 k 的轮廓系数处于最优值 1 个标准误内，按简约原则选取更小的 k；k 越大惯量单调下降但轮廓系数不增，且 k 增大带来更高的解释与维护成本。"
+}

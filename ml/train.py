@@ -49,7 +49,7 @@ def run_supervised(d):
     tr, te = D.train_test_split(list(range(len(y))), 0.25, seed=7)
     Xtr, Xte, ytr, yte = X[tr], X[te], y[tr], y[te]
     rows = []
-    for name, kw_grid in [("logreg", {"lr": [0.2, 0.5], "l2": [0.001, 0.01, 0.1]}),
+    for name, kw_grid in [("logreg", {"lr": [0.5, 1.0, 2.0], "l2": [0.001, 0.01, 0.1]}),
                           ("knn", {"k": [3, 5, 9]}),
                           ("nb", {}),
                           ("tree", {"max_depth": [3, 6, 10]})]:
