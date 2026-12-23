@@ -24,7 +24,7 @@ class LogisticRegression:
     损失 = 交叉熵 + 0.5 * l2 * ||w||^2, 用全批量梯度下降优化。
     """
 
-    def __init__(self, lr=0.5, epochs=400, l2=0.01):
+    def __init__(self, lr=1.0, epochs=400, l2=0.01):
         self.lr, self.epochs, self.l2 = lr, epochs, l2
 
     def fit(self, X, y, X_val=None, y_val=None):
@@ -37,17 +37,19 @@ class LogisticRegression:
         for ep in range(self.epochs):
             P = _softmax(X @ self.w_ + self.b_)
             err = P - Y
-            data_loss = float(-np.log(P[np.arange(n), y] + 1e-12).mean())
-            rec = {"epoch": ep + 1, "train_loss": round(data_loss, 5),
+            ce = float(-np.log(P[np.arange(n), y] + 1e-12).mean())
+            reg = 0.5 * self.l2 * float((self.w_ ** 2).sum())
+            rec = {"epoch": ep + 1, "train_loss": round(ce + reg, 5),
+                   "train_ce": round(ce, 5),
                    "train_acc": round(float((P.argmax(axis=1) == y).mean()), 5)}
             if X_val is not None and y_val is not None:
                 Pv = _softmax(X_val @ self.w_ + self.b_)
                 rec["val_loss"] = round(float(-np.log(Pv[np.arange(len(y_val)), y_val] + 1e-12).mean()), 5)
                 rec["val_acc"] = round(float((Pv.argmax(axis=1) == y_val).mean()), 5)
             self.history_.append(rec)
-            # 全批量梯度: 权重与偏置均对样本求和, 保持同一尺度(原实现偏置用均值, 学习慢 n 倍)
-            self.w_ -= self.lr * (X.T @ err + self.l2 * self.w_)
-            self.b_ -= self.lr * err.sum(axis=0)
+            # 全批量梯度下降(对样本取平均): 权重与偏置同一尺度, 与注释中的损失定义一致
+            self.w_ -= self.lr * ((X.T @ err) / n + self.l2 * self.w_)
+            self.b_ -= self.lr * err.mean(axis=0)
         return self
 
     def predict(self, X):
