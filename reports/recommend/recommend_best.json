@@ -1,0 +1,195 @@
+{
+  "K": 10,
+  "epochs": 40,
+  "seeds": [
+    42,
+    0,
+    1,
+    2,
+    2026
+  ],
+  "summary": [
+    {
+      "model": "Popularity",
+      "n_runs": 1,
+      "p@10_mean": 0.1278,
+      "p@10_std": 0.0,
+      "r@10_mean": 0.4216,
+      "r@10_std": 0.0,
+      "ndcg@10_mean": 0.2074,
+      "ndcg@10_std": 0.0,
+      "cold_p@10_mean": 0.03,
+      "cold_p@10_std": 0.0,
+      "cold_ndcg@10_mean": 0.141,
+      "cold_ndcg@10_std": 0.0
+    },
+    {
+      "model": "ItemKNN(topk=30)",
+      "n_runs": 1,
+      "p@10_mean": 0.2153,
+      "p@10_std": 0.0,
+      "r@10_mean": 0.7103,
+      "r@10_std": 0.0,
+      "ndcg@10_mean": 0.428,
+      "ndcg@10_std": 0.0,
+      "cold_p@10_mean": 0.045,
+      "cold_p@10_std": 0.0,
+      "cold_ndcg@10_mean": 0.2313,
+      "cold_ndcg@10_std": 0.0
+    },
+    {
+      "model": "mf",
+      "n_runs": 5,
+      "p@10_mean": 0.1678,
+      "p@10_std": 0.0135,
+      "r@10_mean": 0.5534,
+      "r@10_std": 0.0446,
+      "ndcg@10_mean": 0.2974,
+      "ndcg@10_std": 0.0229,
+      "cold_p@10_mean": 0.018,
+      "cold_p@10_std": 0.0051,
+      "cold_ndcg@10_mean": 0.0639,
+      "cold_ndcg@10_std": 0.0194
+    },
+    {
+      "model": "socialmf_legacy",
+      "n_runs": 5,
+      "p@10_mean": 0.1343,
+      "p@10_std": 0.0086,
+      "r@10_mean": 0.4429,
+      "r@10_std": 0.0284,
+      "ndcg@10_mean": 0.2281,
+      "ndcg@10_std": 0.0133,
+      "cold_p@10_mean": 0.014,
+      "cold_p@10_std": 0.0058,
+      "cold_ndcg@10_mean": 0.0563,
+      "cold_ndcg@10_std": 0.0172
+    },
+    {
+      "model": "socialmf_fixed",
+      "n_runs": 5,
+      "p@10_mean": 0.1882,
+      "p@10_std": 0.0098,
+      "r@10_mean": 0.6208,
+      "r@10_std": 0.0322,
+      "ndcg@10_mean": 0.3453,
+      "ndcg@10_std": 0.0266,
+      "cold_p@10_mean": 0.026,
+      "cold_p@10_std": 0.0086,
+      "cold_ndcg@10_mean": 0.1117,
+      "cold_ndcg@10_std": 0.0438
+    },
+    {
+      "model": "socialmf_fixed_cold_fallback",
+      "n_runs": 5,
+      "p@10_mean": 0.1895,
+      "p@10_std": 0.0097,
+      "r@10_mean": 0.6251,
+      "r@10_std": 0.0318,
+      "ndcg@10_mean": 0.3524,
+      "ndcg@10_std": 0.027,
+      "cold_p@10_mean": 0.047,
+      "cold_p@10_std": 0.0024,
+      "cold_ndcg@10_mean": 0.2253,
+      "cold_ndcg@10_std": 0.0183
+    }
+  ],
+  "cold_analysis": {
+    "split": {
+      "ratio": 0.2,
+      "seed": 42,
+      "train_interactions": 4320,
+      "test_interactions": 970
+    },
+    "cold_users": 20,
+    "cold_train_inter_count_dist": {
+      "0": 1,
+      "1": 9,
+      "2": 10
+    },
+    "cold_avg_test_items": 0.85,
+    "cold_friend_degree_mean": 4.15,
+    "embedding_distance_to_friends": {
+      "legacy_sign_alpha0.6": 2.3015,
+      "fixed_sign_alpha1.0": 0.2081
+    },
+    "cold_p@10": {
+      "socialmf_legacy": 0.01,
+      "socialmf_fixed_alpha1.0": 0.04,
+      "socialmf_fixed_cold_fallback": 0.05,
+      "itemknn": 0.045
+    },
+    "legacy_reproduce_check": {
+      "seed": 42,
+      "alpha": 0.6,
+      "epochs": 40,
+      "p@10": 0.1422,
+      "cold_p@10": 0.01
+    }
+  },
+  "alpha_grid": [
+    {
+      "alpha": 0.0,
+      "p@10": 0.1781,
+      "r@10": 0.5876,
+      "ndcg@10": 0.3164,
+      "cold_p@10": 0.02,
+      "cold_ndcg@10": 0.0645,
+      "sec": 1.19
+    },
+    {
+      "alpha": 0.1,
+      "p@10": 0.1838,
+      "r@10": 0.6062,
+      "ndcg@10": 0.332,
+      "cold_p@10": 0.02,
+      "cold_ndcg@10": 0.0662,
+      "sec": 1.16
+    },
+    {
+      "alpha": 0.3,
+      "p@10": 0.1906,
+      "r@10": 0.6289,
+      "ndcg@10": 0.3487,
+      "cold_p@10": 0.02,
+      "cold_ndcg@10": 0.0652,
+      "sec": 1.16
+    },
+    {
+      "alpha": 0.6,
+      "p@10": 0.195,
+      "r@10": 0.6433,
+      "ndcg@10": 0.367,
+      "cold_p@10": 0.03,
+      "cold_ndcg@10": 0.1161,
+      "sec": 1.17
+    },
+    {
+      "alpha": 1.0,
+      "p@10": 0.1969,
+      "r@10": 0.6495,
+      "ndcg@10": 0.371,
+      "cold_p@10": 0.04,
+      "cold_ndcg@10": 0.1774,
+      "sec": 1.16
+    },
+    {
+      "alpha": 1.5,
+      "p@10": 0.1941,
+      "r@10": 0.6402,
+      "ndcg@10": 0.368,
+      "cold_p@10": 0.035,
+      "cold_ndcg@10": 0.1396,
+      "sec": 1.14
+    },
+    {
+      "alpha": 2.0,
+      "p@10": 0.1925,
+      "r@10": 0.6351,
+      "ndcg@10": 0.3651,
+      "cold_p@10": 0.035,
+      "cold_ndcg@10": 0.1534,
+      "sec": 1.14
+    }
+  ]
+}

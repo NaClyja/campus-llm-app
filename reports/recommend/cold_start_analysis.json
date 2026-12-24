@@ -1,0 +1,33 @@
+{
+  "split": {
+    "ratio": 0.2,
+    "seed": 42,
+    "train_interactions": 4320,
+    "test_interactions": 970
+  },
+  "cold_users": 20,
+  "cold_train_inter_count_dist": {
+    "0": 1,
+    "1": 9,
+    "2": 10
+  },
+  "cold_avg_test_items": 0.85,
+  "cold_friend_degree_mean": 4.15,
+  "embedding_distance_to_friends": {
+    "legacy_sign_alpha0.6": 2.3015,
+    "fixed_sign_alpha1.0": 0.2081
+  },
+  "cold_p@10": {
+    "socialmf_legacy": 0.01,
+    "socialmf_fixed_alpha1.0": 0.04,
+    "socialmf_fixed_cold_fallback": 0.05,
+    "itemknn": 0.045
+  },
+  "legacy_reproduce_check": {
+    "seed": 42,
+    "alpha": 0.6,
+    "epochs": 40,
+    "p@10": 0.1422,
+    "cold_p@10": 0.01
+  }
+}
