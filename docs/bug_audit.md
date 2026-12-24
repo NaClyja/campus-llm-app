@@ -9,7 +9,7 @@
 | B02 | `scripts/gen_data.py` 情境字段 | D4 为"时段、设备、**是否晚间**" | 字段名 `is_weekend`，值却是 `hour >= 18` | `data/context.csv` 表头为 `is_weekend`，18 点后为 1 | 字段更名为 `is_evening`，重新生成 `context.csv`（其余数据行逐字节一致） | `fix(data): 修正情境字段命名 is_weekend→is_evening …` |
 | B03 | `ml/supervised.py::LogisticRegression.fit` | "全批量梯度下降"，损失=交叉熵+0.5·l2·‖w‖² | 权重梯度对样本求和，偏置梯度用 `err.mean()`，尺度相差 n 倍 | n=675：偏置学习率仅为权重的 1/675 | 偏置改为 `err.sum(axis=0)`，并记录逐轮 loss/acc 供收敛曲线使用 | `fix(supervised): 统一逻辑回归权重与偏置梯度尺度…` |
 | B04 | `ml/cluster.py::kmeans/choose_k` | "标准 K-Means：随机选点初始化+…" | 单次随机初始化、空簇不重置；`choose_k` 对每个 k 重复跑两遍 kmeans | 存在空簇时质心停留初始点；`choose_k` 耗时翻倍 | 改为 k-means++ 初始化、空簇重置最远点、`choose_k` 只跑一次 | `fix(cluster): K-Means 改用 k-means++ 初始化…` |
-| B05 | `ml/recommend.py::SocialMF.fit` | 社交正则"让关系紧密的用户向量彼此靠近" | 梯度符号为 `+=`（上升），实际把好友向量推远 | 冷启动 P@10 = 0.01，低于无社交项的 MF(0.02) | 见 D3 提交 | 待 D3 |
+| B05 | `ml/recommend.py::SocialMF.fit` | 社交正则"让关系紧密的用户向量彼此靠近" | 梯度符号为 `+=`（上升），实际把好友向量推远 | 冷启动 P@10 = 0.01，低于无社交项的 MF(0.02)；冷启动用户到好友向量平均距离 2.3015（修正后 0.2081） | 改为 `-=`；保留 `social_rule=legacy` 复现基线；冷启动再加 ItemKNN 回退 | `ed90f69` |
 | B06 | `app/main.py::recommend` | "过滤掉该用户已经交互过的内容, 只保留未读候选" | `if R[i, j] > 0` 只保留已交互内容 | 推荐结果全是已读内容 | 见 D4/D5 提交 | 待 D4 |
 | B07 | `ml/llm_client.py::extract_evidence` | "证据片段要真的出现在原文里, 且尽量覆盖命中词" | `return text[:12]`；normal 返回空串 | 原文触发词常位于第 10 字之后，前 12 字并不含命中词 | 见 D4 提交 | 待 D4 |
 | B08 | `ml/llm_client.py::PROFILES/moderate/chat` | mock 为离线规则替身；解析失败重试、离线降级 | `PROFILES` 无 `mock` 键，回退到 `local`，mock 显示模型为 Qwen2.5-7B-Instruct；解析失败直接回落 normal/0.0 且无重试；网络错误静默降级无日志 | `reports/llm.json` backend=mock 而 model=Qwen2.5-7B-Instruct | 见 D4 提交 | 待 D4 |
