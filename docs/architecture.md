@@ -40,7 +40,8 @@ gen_data.py ──► data/*.csv ──► ml/data.py ──► (X,y) 分类 / R
 | GET | `/api/stats` | — | `{users, items, interactions, llm_backend, llm_model, warm_sec, cache_size}` | 状态与模型信息 |
 | POST | `/api/login` | `{"user_id":"u0001"}` | `{"user_id","name"}`；不存在 404 | 身份进入 |
 | POST | `/api/publish` | `{"text":"..."}` | `{"audit": {...}, "published": bool, "item_id": str?}` | 先审核，normal 才进入推荐池（D5 修复） |
-| GET | `/api/recommend` | `user_id`, `k`（默认 10，范围 1–50） | `[{item_id,title,category,score,reason,reason_type,breakdown,evidence_items,...}]` | Top-K 推荐 + 可核验理由；不再返回已读内容 |
+| GET | `/api/recommend` | `user_id`, `k`（默认 10，范围 1–50） | `[{item_id,title,category,score,reason,reason_type,breakdown,evidence_items,is_new}]` | Top-K 推荐 + 可核验理由；不再返回已读内容；响应头 `X-Rec-Latency-Ms` |
+| POST | `/api/recommend/batch` | `{"user_ids":[...],"k":10}`（最多 200 人） | `{results:{uid:[...]}, count, latency_ms}` | 批量推荐（批处理接口） |
 | GET | `/api/audit` | `limit`（默认 20） | 最近审核记录数组 | 含 label/confidence/evidence/evidence_spans/backend/degraded/retries/latency_ms |
 | GET | `/api/audit/{audit_id}` | — | 单条审核记录，不存在 404 | 证据回溯查看（D4 新增） |
 
