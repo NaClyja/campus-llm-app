@@ -1,0 +1,14 @@
+{
+  "calls": 3,
+  "retries": 2,
+  "label": "ad",
+  "evidence": "低价出售答案，加",
+  "degraded": false,
+  "stats": {
+    "calls": 3,
+    "parse_fail": 2,
+    "retries": 2,
+    "degraded": 0,
+    "network_fail": 0
+  }
+}

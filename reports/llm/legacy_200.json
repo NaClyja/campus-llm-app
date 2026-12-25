@@ -1,0 +1,9 @@
+{
+  "n": 200,
+  "accuracy": 0.825,
+  "macro_f1": 0.8091,
+  "evidence_in_text_count": 96,
+  "evidence_in_text_rate": 0.48,
+  "evidence_contains_cue_count": 168,
+  "note": "基线 evidence=text[:12] 恒为原文子串, 但多数不含触发词; normal 为空故计数低"
+}

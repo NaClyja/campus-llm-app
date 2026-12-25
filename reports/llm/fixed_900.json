@@ -1,0 +1,32 @@
+{
+  "n": 900,
+  "backend": "mock",
+  "model": "rule-mock-v1",
+  "accuracy": 0.9156,
+  "macro_f1": 0.9085,
+  "evidence_valid_all_count": 900,
+  "evidence_valid_all_rate": 1.0,
+  "evidence_span_total": 759,
+  "evidence_span_valid": 759,
+  "nonnormal_pred_count": 516,
+  "nonnormal_with_evidence": 516,
+  "nonnormal_evidence_coverage": 1.0,
+  "normal_pred_with_empty_evidence": 384,
+  "degraded_count": 0,
+  "retry_total": 0,
+  "avg_latency_ms": 0.0101,
+  "total_sec": 0.007,
+  "llm_stats": {
+    "calls": 900,
+    "parse_fail": 0,
+    "retries": 0,
+    "degraded": 0,
+    "network_fail": 0
+  },
+  "per_class_f1": {
+    "abuse": 0.8669,
+    "ad": 0.901,
+    "normal": 0.9413,
+    "privacy": 0.9247
+  }
+}

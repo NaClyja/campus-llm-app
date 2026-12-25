@@ -1,0 +1,16 @@
+{
+  "backend": "local",
+  "degraded": true,
+  "label": "ad",
+  "evidence": "专业代写，包过，",
+  "reason": "离线降级规则：命中“代写”",
+  "retries": 1,
+  "elapsed_sec": 2.45,
+  "stats": {
+    "calls": 2,
+    "parse_fail": 2,
+    "retries": 1,
+    "degraded": 1,
+    "network_fail": 2
+  }
+}
