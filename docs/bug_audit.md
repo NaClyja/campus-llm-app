@@ -10,10 +10,10 @@
 | B03 | `ml/supervised.py::LogisticRegression.fit` | "全批量梯度下降"，损失=交叉熵+0.5·l2·‖w‖² | 权重梯度对样本求和，偏置梯度用 `err.mean()`，尺度相差 n 倍 | n=675：偏置学习率仅为权重的 1/675 | 偏置改为 `err.sum(axis=0)`，并记录逐轮 loss/acc 供收敛曲线使用 | `fix(supervised): 统一逻辑回归权重与偏置梯度尺度…` |
 | B04 | `ml/cluster.py::kmeans/choose_k` | "标准 K-Means：随机选点初始化+…" | 单次随机初始化、空簇不重置；`choose_k` 对每个 k 重复跑两遍 kmeans | 存在空簇时质心停留初始点；`choose_k` 耗时翻倍 | 改为 k-means++ 初始化、空簇重置最远点、`choose_k` 只跑一次 | `fix(cluster): K-Means 改用 k-means++ 初始化…` |
 | B05 | `ml/recommend.py::SocialMF.fit` | 社交正则"让关系紧密的用户向量彼此靠近" | 梯度符号为 `+=`（上升），实际把好友向量推远 | 冷启动 P@10 = 0.01，低于无社交项的 MF(0.02)；冷启动用户到好友向量平均距离 2.3015（修正后 0.2081） | 改为 `-=`；保留 `social_rule=legacy` 复现基线；冷启动再加 ItemKNN 回退 | `ed90f69` |
-| B06 | `app/main.py::recommend` | "过滤掉该用户已经交互过的内容, 只保留未读候选" | `if R[i, j] > 0` 只保留已交互内容 | 推荐结果全是已读内容 | 见 D4/D5 提交 | 待 D4 |
-| B07 | `ml/llm_client.py::extract_evidence` | "证据片段要真的出现在原文里, 且尽量覆盖命中词" | `return text[:12]`；normal 返回空串 | 原文触发词常位于第 10 字之后，前 12 字并不含命中词 | 见 D4 提交 | 待 D4 |
-| B08 | `ml/llm_client.py::PROFILES/moderate/chat` | mock 为离线规则替身；解析失败重试、离线降级 | `PROFILES` 无 `mock` 键，回退到 `local`，mock 显示模型为 Qwen2.5-7B-Instruct；解析失败直接回落 normal/0.0 且无重试；网络错误静默降级无日志 | `reports/llm.json` backend=mock 而 model=Qwen2.5-7B-Instruct | 见 D4 提交 | 待 D4 |
-| B09 | `app/main.py::publish` | "先过审核, 通过后才进入推荐池" | 通过后只追加审核日志，未加入推荐池 | 发布内容不会出现在任何用户推荐中 | 见 D5 提交 | 待 D5 |
+| B06 | `app/main.py::recommend` | "过滤掉该用户已经交互过的内容, 只保留未读候选" | `if R[i, j] > 0` 只保留已交互内容 | 推荐结果全是已读内容 | 预计算未读候选顺序 `static_order`；推荐不再返回已读物品；pytest `test_recommend_excludes_seen_and_has_evidence` 覆盖 | `8f86d19` / `aee7d30` |
+| B07 | `ml/llm_client.py::extract_evidence` | "证据片段要真的出现在原文里, 且尽量覆盖命中词" | `return text[:12]`；normal 返回空串 | 原文触发词常位于第 10 字之后，前 12 字并不含命中词；基线 96/200 仅因 normal 空串被排除 | `extract_evidence_spans` 正则定位 + 前后扩 4 字 + `text[start:end]==quote` 校验；200/200 合法、非 normal 覆盖 100% | `c199d95` / `a241c7d` |
+| B08 | `ml/llm_client.py::PROFILES/moderate/chat` | mock 为离线规则替身；解析失败重试、离线降级 | `PROFILES` 无 `mock` 键，回退到 `local`，mock 显示模型为 Qwen2.5-7B-Instruct；解析失败直接回落 normal/0.0 且无重试；网络错误静默降级无日志 | reports/llm.json backend=mock 而 model=Qwen2.5-7B-Instruct | 新增 mock profile；结构化 schema 校验 + 最多 2 次纠错重试 + 规则离线降级并留痕；重试/降级演示见 `reports/llm/retry_demo.json`、`degrade_demo.json` | `c199d95` / `a241c7d` |
+| B09 | `app/main.py::publish` | "先过审核, 通过后才进入推荐池" | 通过后只追加审核日志，未加入推荐池 | 发布内容不会出现在任何用户推荐中 | `ServingEngine.publish` 把审核通过内容加入动态 new_items 池并版本失效缓存；推荐按类别兴趣合并排序 | `8f86d19` / `aee7d30` |
 | B10 | `app/main.py::recommend` & `ml/recommend.py::ItemKNN.score` | 接口应高效返回 Top-K | 每次请求重算 `score(R)`（拷贝 S、逐列 top-k 掩码）且仅按 user:k 缓存、无失效 | 压测 P95 见 `reports/perf/` | 见 D5 提交 | 待 D5 |
 
 ## 附：基线数字复现与任务书差异
