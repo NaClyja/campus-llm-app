@@ -14,7 +14,7 @@
 | B07 | `ml/llm_client.py::extract_evidence` | "证据片段要真的出现在原文里, 且尽量覆盖命中词" | `return text[:12]`；normal 返回空串 | 原文触发词常位于第 10 字之后，前 12 字并不含命中词；基线 96/200 仅因 normal 空串被排除 | `extract_evidence_spans` 正则定位 + 前后扩 4 字 + `text[start:end]==quote` 校验；200/200 合法、非 normal 覆盖 100% | `c199d95` / `a241c7d` |
 | B08 | `ml/llm_client.py::PROFILES/moderate/chat` | mock 为离线规则替身；解析失败重试、离线降级 | `PROFILES` 无 `mock` 键，回退到 `local`，mock 显示模型为 Qwen2.5-7B-Instruct；解析失败直接回落 normal/0.0 且无重试；网络错误静默降级无日志 | reports/llm.json backend=mock 而 model=Qwen2.5-7B-Instruct | 新增 mock profile；结构化 schema 校验 + 最多 2 次纠错重试 + 规则离线降级并留痕；重试/降级演示见 `reports/llm/retry_demo.json`、`degrade_demo.json` | `c199d95` / `a241c7d` |
 | B09 | `app/main.py::publish` | "先过审核, 通过后才进入推荐池" | 通过后只追加审核日志，未加入推荐池 | 发布内容不会出现在任何用户推荐中 | `ServingEngine.publish` 把审核通过内容加入动态 new_items 池并版本失效缓存；推荐按类别兴趣合并排序 | `8f86d19` / `aee7d30` |
-| B10 | `app/main.py::recommend` & `ml/recommend.py::ItemKNN.score` | 接口应高效返回 Top-K | 每次请求重算 `score(R)`（拷贝 S、逐列 top-k 掩码）且仅按 user:k 缓存、无失效 | 压测 P95 见 `reports/perf/` | 见 D5 提交 | 待 D5 |
+| B10 | `app/main.py::recommend` & `ml/recommend.py::ItemKNN.score` | 接口应高效返回 Top-K | 每次请求重算 `score(R)`（拷贝 S、逐列 top-k 掩码）且仅按 user:k 缓存、无失效 | 压测 P95 见 `reports/perf/benchmark_summary.md`：legacy P95 0.4135ms vs optimized miss 0.0537ms / hit 0.0426ms | 启动预计算 S_base 与候选顺序、理由预热、TTL/LRU 缓存（键含 version）、`recommend_batch` 与 `/api/recommend/batch`；发布入池失效缓存 | `a12bad2` / `275d139` |
 
 ## 附：基线数字复现与任务书差异
 

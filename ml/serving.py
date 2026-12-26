@@ -92,10 +92,15 @@ class ServingEngine:
         for j, it in enumerate(self.items):
             self.cat_to_idx.setdefault(it["category"], []).append(j)
         self.reason_cache = {}
+        # 预热每个用户 Top-20 候选的可核验理由(启动时一次性完成, 请求期免算)
+        for i in range(self.n_u):
+            for j in self.static_order[i][:20]:
+                self._explain(i, j, self.items)
         self.cache = TTLCache(ttl=cache_ttl, maxsize=cache_size)
         self.version = 1
         self.new_items = []                            # 审核通过的新内容
         self.warm_sec = None
+        self.last_profile = {}
 
     # ---------- 动态物品(发布入池) ----------
     def _new_item_score(self, i, ni):
@@ -146,6 +151,7 @@ class ServingEngine:
         return expl
 
     def recommend(self, user_id, k=10, use_cache=True):
+        t0 = time.perf_counter()
         if user_id not in self.user_index:
             raise KeyError(user_id)
         i = self.user_index[user_id]
@@ -154,12 +160,19 @@ class ServingEngine:
         if use_cache:
             hit = self.cache.get(key)
             if hit is not None:
+                t1 = time.perf_counter()
+                self.last_profile = {"cache_hit": True,
+                                     "cache_ms": round((t1 - t0) * 1000, 4),
+                                     "candidate_ms": 0.0, "assemble_ms": 0.0,
+                                     "total_ms": round((t1 - t0) * 1000, 4)}
                 return hit
+        t1 = time.perf_counter()
         cand = [(float(self.S_base[i, j]), j, False, None)
                 for j in self.static_order[i][:k + len(self.new_items)]]
         for ni in self.new_items:
             cand.append((self._new_item_score(i, ni), None, True, ni))
         cand.sort(key=lambda x: (-x[0], -1 if x[1] is None else x[1]))
+        t2 = time.perf_counter()
         out = []
         for score, j, is_new, ni in cand[:k]:
             if is_new:
@@ -175,6 +188,12 @@ class ServingEngine:
                             "is_new": False, **expl})
         if use_cache:
             self.cache.set(key, out)
+        t3 = time.perf_counter()
+        self.last_profile = {"cache_hit": False,
+                             "cache_ms": round((t1 - t0) * 1000, 4),
+                             "candidate_ms": round((t2 - t1) * 1000, 4),
+                             "assemble_ms": round((t3 - t2) * 1000, 4),
+                             "total_ms": round((t3 - t0) * 1000, 4)}
         return out
 
     def recommend_batch(self, user_ids, k=10):

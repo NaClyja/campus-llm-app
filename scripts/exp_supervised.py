@@ -175,9 +175,8 @@ def main():
         json.dump(selected, f, ensure_ascii=False, indent=2)
 
     # ---------- 画图 ----------
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+    import plot_style
+    plt = plot_style.setup_matplotlib()
     from matplotlib import font_manager
     # 中文字体（Windows 自带 SimHei/MS YaHei，找不到则退回 DejaVu 仍可显示英文）
     for name in ["SimHei", "Microsoft YaHei"]:

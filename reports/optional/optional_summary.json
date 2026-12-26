@@ -1,0 +1,75 @@
+{
+  "onboarding": [
+    {
+      "strategy": "ItemKNN (无引导)",
+      "cold_users": 20,
+      "cold_p@10": 0.045,
+      "cold_r@10": 0.45,
+      "cold_ndcg@10": 0.2313
+    },
+    {
+      "strategy": "ItemKNN + 兴趣标签引导(每类2条伪交互)",
+      "cold_users": 20,
+      "cold_p@10": 0.06,
+      "cold_r@10": 0.6,
+      "cold_ndcg@10": 0.3485
+    },
+    {
+      "strategy": "ItemKNN + 随机热门伪交互(对照)",
+      "cold_users": 20,
+      "cold_p@10": 0.03,
+      "cold_r@10": 0.3,
+      "cold_ndcg@10": 0.1755
+    },
+    {
+      "strategy": "SocialMF+回退 (无引导)",
+      "cold_users": 20,
+      "cold_p@10": 0.05,
+      "cold_r@10": 0.5,
+      "cold_ndcg@10": 0.2511
+    },
+    {
+      "strategy": "SocialMF+回退 + 兴趣标签引导",
+      "cold_users": 20,
+      "cold_p@10": 0.03,
+      "cold_r@10": 0.3,
+      "cold_ndcg@10": 0.158
+    }
+  ],
+  "diversity": [
+    {
+      "method": "ItemKNN 原始排序",
+      "ild": 0.5059,
+      "novelty": 5.8467,
+      "coverage": 1.0,
+      "p@10": 0.2153
+    },
+    {
+      "method": "MMR lambda=0.9",
+      "ild": 0.5063,
+      "novelty": 5.8476,
+      "coverage": 1.0,
+      "p@10": 0.2156
+    },
+    {
+      "method": "MMR lambda=0.7",
+      "ild": 0.5078,
+      "novelty": 5.8504,
+      "coverage": 1.0,
+      "p@10": 0.2159
+    },
+    {
+      "method": "MMR lambda=0.5",
+      "ild": 0.512,
+      "novelty": 5.856,
+      "coverage": 1.0,
+      "p@10": 0.2156
+    }
+  ],
+  "params": {
+    "K": 10,
+    "split": "ratio=0.2,seed=42",
+    "cold_users": 20,
+    "onboarding_policy": "group_id 偏好类别每类取训练集热门2条作伪交互"
+  }
+}
