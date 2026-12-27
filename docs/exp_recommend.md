@@ -11,7 +11,7 @@
 | 模型 | P@10 | R@10 | 冷启动 P@10 | 来源 |
 |---|---|---|---|---|
 | SocialMF(legacy, alpha=0.6, seed=42) | 0.1422 | 0.4691 | **0.01** | `cold_start_analysis.json:legacy_reproduce_check` |
-| 基线随包 reports（同样缺陷） | 0.1569 | 0.5175 | **0.01** | `reports/recommend.json`（原始基线） |
+| 基线随包 reports（同样缺陷） | 0.1569 | 0.5175 | **0.01** | `reports/baseline_original/recommend.json`（原始基线） |
 | MF（无社交项, seed=42） | 0.1781 | 0.5876 | 0.02 | `socialmf_alpha_grid.csv`（alpha=0.0 等价 MF） |
 
 冷启动 P@10=0.01 与任务书一致（20 名冷启动用户 × Top-10 = 200 个位置，命中 2 个即为 0.01），单次命中即可造成 0.005 的跳动。
