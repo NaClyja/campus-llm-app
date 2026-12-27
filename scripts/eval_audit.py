@@ -150,7 +150,7 @@ def main():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             json.dump(obj, f, ensure_ascii=False, indent=2)
 
-    md = ["# 大模型审核模块评测（自动生成）", "",
+    md = ["# 大模型审核模块评测（由 scripts/eval_audit.py 输出）", "",
           "## 1. 同一 200 条测试样本：基线(缺陷保留) vs 修复后", "",
           "| 指标 | 基线(legacy) | 修复后(fixed) |", "|---|---|---|",
           f"| Accuracy | {legacy['accuracy']} | {fixed['accuracy']} |",
