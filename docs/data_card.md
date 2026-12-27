@@ -1,6 +1,6 @@
 # 数据说明书（Data Card）
 
-> 生成脚本：`scripts/gen_data.py --seed 20260101`（合成数据，禁止替换为公开数据集）
+> 数据生成：`scripts/gen_data.py --seed 20260101`（合成数据，禁止替换为公开数据集）
 > 审计脚本：`scripts/audit_data.py` → `reports/data/data_card.json`、`label_stats.csv`、`audit.md`
 
 ## 1. 数据来源与可复现性

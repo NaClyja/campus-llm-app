@@ -157,7 +157,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
-    lines = ["# 数据审计报告（自动生成）", "",
+    lines = ["# 数据审计报告（由 scripts/audit_data.py 输出）", "",
              f"- D1 交互：{len(inter)} 条（{n_u} 用户 × {n_i} 内容，密度 {d1['density']}），"
              f"误点噪声 is_noise=1 共 {noise} 条（{d1['noise_rate_pct']}%）",
              f"- D2 文本：{len(texts)} 条，标签分布 {dict(label_dist)}；第二标注组 groupB "
